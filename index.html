@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloSite — Sites e Cardápios Digitais com Pedido no WhatsApp</title>
+  <meta name="description" content="Transforme seu cardápio num site rápido que faz o cliente pedir direto no seu WhatsApp. Sem comissão por pedido. Pronto em 2 a 4 dias." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --brand: #1D4ED8;
+      --brand-dark: #1E3A8A;
+      --brand-soft: #EFF6FF;
+      --wa: #25D366;
+      --wa-dark: #1DA851;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Bloco 1 — Barra superior */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--brand), #3B82F6);
+      color: #FFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-header {
+      background: var(--wa);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-header:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-primary {
+      background: var(--wa);
+      color: #FFFFFF;
+      padding: 15px 24px;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 14px 22px;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .btn-secondary:hover {
+      border-color: #CBD5E1;
+      background: #F1F5F9;
+    }
+
+    /* Bloco 2 — Hero */
+    .hero {
+      padding: 44px 0 56px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      border: 1px solid #DBEAFE;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+
+    .hero h1 span {
+      color: var(--brand);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .hero-trust {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check-dot {
+      color: var(--wa-dark);
+      font-weight: 800;
+    }
+
+    /* Seções padrão */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Bloco 3 — Benefícios */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Bloco 4 — Modelo único interativo */
+    .demo-section {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .phone-frame {
+      background: #0F172A;
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .phone-screen {
+      background: #F8FAFC;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .demo-store-head {
+      background: linear-gradient(135deg, #EA580C, #C2410C);
+      color: #FFF;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .demo-store-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .demo-store-sub {
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
+    .demo-open-badge {
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .demo-items {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .demo-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .demo-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #FFF7ED;
+      border: 1px solid #FFEDD5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .demo-item-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .demo-item-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .demo-item-price {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #C2410C;
+      margin-top: 4px;
+    }
+
+    .demo-controls {
+      flex-shrink: 0;
+    }
+
+    .btn-add {
+      background: #0F172A;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add:hover {
+      background: #1E293B;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F1F5F9;
+      border-radius: 9px;
+      padding: 4px 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: none;
+      background: #FFFFFF;
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .qty-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-width: 14px;
+      text-align: center;
+    }
+
+    .demo-cart-bar {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-total-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .demo-total-value {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Prévia da mensagem do WhatsApp */
+    .wa-preview-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .wa-preview-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #166534;
+      background: #DCFCE7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .wa-preview-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .wa-preview-card > p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .wa-chat-bg {
+      background: #E5DDD5;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .wa-bubble {
+      background: #DCF8C6;
+      color: #111B21;
+      border-radius: 12px 12px 2px 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      white-space: pre-line;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .wa-time {
+      display: block;
+      text-align: right;
+      font-size: 0.7rem;
+      color: #667781;
+      margin-top: 6px;
+    }
+
+    .demo-note {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    /* Bloco 5 — Como funciona */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Bloco 6 — FAQ */
+    .faq-list {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--brand);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      border-top: 1px solid #F1F5F9;
+      padding-top: 12px;
+    }
+
+    /* Bloco 7 — CTA Final e Rodapé */
+    .cta-box {
+      background: linear-gradient(135deg, #0F172A, #1E3A8A);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    .cta-box h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: #CBD5E1;
+      font-size: 0.98rem;
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+
+    .cta-box .btn-primary {
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 12px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Botão flutuante do WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: var(--wa);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.42);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .wa-float:hover {
+      background: var(--wa-dark);
+      transform: translateY(-2px);
+    }
+
+    .wa-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Desktop */
+    @media (min-width: 768px) {
+      .hero {
+        padding: 72px 0 68px;
+      }
+
+      .hero h1 {
+        font-size: 2.85rem;
+      }
+
+      .hero p {
+        font-size: 1.12rem;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+        max-width: none;
+      }
+
+      .hero-actions .btn {
+        width: auto;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .demo-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .section-header h2 {
+        font-size: 2rem;
+      }
+
+      .cta-box {
+        padding: 52px 40px;
+      }
+
+      .cta-box h2 {
+        font-size: 2.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bloco 1: Barra superior enxuta -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge">V</span>
+        VeloSite
+      </a>
+      <a
+        href="https://wa.me/5543999681796?text=Oi!%20Vi%20o%20site%20da%20VeloSite%20e%20quero%20pedir%20um%20or%C3%A7amento%20pro%20site%20do%20meu%20neg%C3%B3cio."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-header"
+      >
+        Pedir orçamento
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bloco 2: Primeira tela (Hero) -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill">⚡ Sites e cardápios prontos em 2 a 4 dias</div>
+        <h1>
+          Transforme seu cardápio num site rápido que faz o cliente
+          <span>pedir direto no seu WhatsApp.</span>
+        </h1>
+        <p>
+          Pare de perder pedidos mandando foto solta ou PDF pesado no chat. Crio sites e cardápios digitais feitos para o celular — perfeitos para pizzarias, lanchonetes, docerias e negócios locais venderem mais sem pagar comissão por pedido.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://wa.me/5543999681796?text=Oi!%20Vi%20o%20site%20da%20VeloSite%20e%20quero%20pedir%20um%20or%C3%A7amento%20pro%20site%20do%20meu%20neg%C3%B3cio."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16.01c0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.66-1.75a12.76 12.76 0 0 0 6.25 1.63h.01c7.06 0 12.8-5.74 12.8-12.8S23.08 3.2 16.01 3.2zm7.48 18.08c-.31.88-1.82 1.68-2.51 1.78-.64.1-1.45.14-2.34-.14-.54-.17-1.24-.4-2.14-.79-3.77-1.63-6.23-5.45-6.42-5.7-.19-.25-1.53-2.04-1.53-3.89s.97-2.76 1.31-3.14c.34-.38.75-.47 1-.47h.72c.23 0 .54-.09.85.65.31.75 1.07 2.61 1.16 2.8.09.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.39-.17.77.22.38.98 1.62 2.11 2.62 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.94-1.1 1.19-1.48.25-.38.5-.31.85-.19.34.13 2.19 1.03 2.57 1.22.38.19.63.28.72.44.09.16.09.91-.22 1.79z"/>
+            </svg>
+            Solicitar orçamento no WhatsApp
+          </a>
+          <a href="#modelo" class="btn btn-secondary">
+            Ver modelo funcionando
+          </a>
+        </div>
+        <div class="hero-trust">
+          <span><span class="check-dot">✓</span> Zero comissão por pedido</span>
+          <span><span class="check-dot">✓</span> Feito para abrir rápido no celular</span>
+          <span><span class="check-dot">✓</span> Pagamento facilitado via Pix</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco 3: Benefícios -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Por que ter um cardápio digital próprio?</h2>
+          <p>Mais agilidade para o cliente escolher e mais dinheiro ficando no seu caixa.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">💰</div>
+            <h3>Zero comissão sobre suas vendas</h3>
+            <p>O cliente escolhe os itens no seu link e o pedido cai direto no seu WhatsApp — todo o lucro fica com você.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">🍔</div>
+            <h3>Fotos que dão fome e vendem sozinhas</h3>
+            <p>Sabores, ingredientes, adicionais e preços organizados num visual limpo que abre em segundos em qualquer celular.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">📲</div>
+            <h3>Pronto pra bio, Google e grupos</h3>
+            <p>Um único link profissional para colocar no Instagram, no perfil do Google e responder clientes na hora sem precisar reenviar fotos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco 4: Modelo único simples, claro e objetivo -->
+    <section id="modelo" class="demo-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Teste na prática como funciona</h2>
+          <p>Clique em <strong>+ Pedir</strong> abaixo e veja em tempo real a mensagem pronta que chega no seu WhatsApp.</p>
+        </div>
+
+        <div class="demo-layout">
+          <!-- Simulação do cardápio no celular -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="demo-store-head">
+                <div>
+                  <div class="demo-store-title">Sabor Express</div>
+                  <div class="demo-store-sub">Lanches, Pizzas e Doces • Entrega rápida</div>
+                </div>
+                <span class="demo-open-badge">Aberto</span>
+              </div>
+
+              <div class="demo-items" id="demo-items"></div>
+
+              <div class="demo-cart-bar">
+                <div>
+                  <div class="demo-total-label">Total do pedido</div>
+                  <div class="demo-total-value" id="demo-total">R$ 0,00</div>
+                </div>
+                <button type="button" class="btn-clear" id="btn-clear">Limpar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prévia ao vivo da mensagem -->
+          <div class="wa-preview-card">
+            <span class="wa-preview-tag">Prévia no seu WhatsApp</span>
+            <h3>O pedido já chega organizado assim:</h3>
+            <p>Sem confusão no chat: o cliente escolhe tudo sozinho e envia o resumo pronto com itens e valor total.</p>
+
+            <div class="wa-chat-bg">
+              <div class="wa-bubble">
+                <div id="wa-message-preview"></div>
+                <span class="wa-time">19:42 ✓✓</span>
+              </div>
+            </div>
+
+            <a
+              href="https://wa.me/5543999681796?text=Oi!%20Testei%20o%20card%C3%A1pio%20modelo%20no%20site%20da%20VeloSite%20e%20quero%20um%20or%C3%A7amento%20para%20fazer%20um%20assim%20pro%20meu%20neg%C3%B3cio."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Quero um site assim pro meu negócio
+            </a>
+          </div>
+        </div>
+
+        <p class="demo-note">
+          Adaptamos cores, fotos, categorias e textos para <strong>pizzarias, lanchonetes, docerias, marmitarias, lojas e prestadores de serviço</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bloco 5: Como funciona -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Do zero ao ar sem dor de cabeça</h2>
+          <p>Processo simples e rápido em 3 passos para você começar a usar ainda esta semana.</p>
+        </div>
+        <div class="grid-3">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Você manda seu cardápio no WhatsApp</h3>
+            <p>Envie o nome da sua loja, fotos dos produtos (mesmo tiradas no celular), lista de itens e valores.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Eu monto o seu site em 2 a 4 dias úteis</h3>
+            <p>Estruturo tudo com a cara da sua marca, otimizado para abrir rápido no celular e conectado ao seu WhatsApp.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Você aprova e começa a vender</h3>
+            <p>Fazemos os ajustes finais, pagamento facilitado via Pix e seu link já sai pronto para divulgar no mesmo dia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco 6: Dúvidas frequentes -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Dúvidas frequentes</h2>
+          <p>Respostas diretas antes de você pedir o seu orçamento.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              Quanto custa para fazer o meu site?
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              O valor varia conforme o tamanho do cardápio e os recursos que você precisa. Clique no botão do WhatsApp, conte como é o seu negócio e eu te passo um orçamento transparente na hora.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Em quanto tempo fica pronto?
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              Entre <strong>2 e 4 dias úteis</strong> após você enviar as fotos, preços e informações do seu cardápio.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Preciso pagar taxa por pedido vendido?
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              Não. Diferente de aplicativos de entrega, você não paga nenhuma porcentagem sobre suas vendas.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Como funciona o pagamento?
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              Pagamento simples e sem burocracia via <strong>Pix</strong> (50% para iniciar o projeto e 50% na entrega, após sua aprovação).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Funciona bem no celular dos clientes?
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              Sim. O site é criado primeiro para celular, carrega rápido mesmo no 4G e não exige que o cliente baixe nenhum aplicativo.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco 7: Chamada final -->
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2>Quer ver quanto fica o site pro seu delivery?</h2>
+          <p>Me chama no WhatsApp, fala o que você vende e eu te mando ideias e orçamento sem compromisso.</p>
+          <a
+            href="https://wa.me/5543999681796?text=Oi!%20Vi%20o%20site%20da%20VeloSite%20e%20quero%20pedir%20um%20or%C3%A7amento%20pro%20site%20do%20meu%20neg%C3%B3cio."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16.01c0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.66-1.75a12.76 12.76 0 0 0 6.25 1.63h.01c7.06 0 12.8-5.74 12.8-12.8S23.08 3.2 16.01 3.2zm7.48 18.08c-.31.88-1.82 1.68-2.51 1.78-.64.1-1.45.14-2.34-.14-.54-.17-1.24-.4-2.14-.79-3.77-1.63-6.23-5.45-6.42-5.7-.19-.25-1.53-2.04-1.53-3.89s.97-2.76 1.31-3.14c.34-.38.75-.47 1-.47h.72c.23 0 .54-.09.85.65.31.75 1.07 2.61 1.16 2.8.09.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.39-.17.77.22.38.98 1.62 2.11 2.62 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.94-1.1 1.19-1.48.25-.38.5-.31.85-.19.34.13 2.19 1.03 2.57 1.22.38.19.63.28.72.44.09.16.09.91-.22 1.79z"/>
+            </svg>
+            Chamar no WhatsApp agora
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 VeloSite • Sites e cardápios digitais com pedido direto no WhatsApp
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a
+    href="https://wa.me/5543999681796?text=Oi!%20Quero%20saber%20como%20funciona%20para%20criar%20um%20card%C3%A1pio%20digital%20pro%20meu%20delivery."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Falar no WhatsApp"
+  >
+    <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16.01c0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.66-1.75a12.76 12.76 0 0 0 6.25 1.63h.01c7.06 0 12.8-5.74 12.8-12.8S23.08 3.2 16.01 3.2zm7.48 18.08c-.31.88-1.82 1.68-2.51 1.78-.64.1-1.45.14-2.34-.14-.54-.17-1.24-.4-2.14-.79-3.77-1.63-6.23-5.45-6.42-5.7-.19-.25-1.53-2.04-1.53-3.89s.97-2.76 1.31-3.14c.34-.38.75-.47 1-.47h.72c.23 0 .54-.09.85.65.31.75 1.07 2.61 1.16 2.8.09.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.39-.17.77.22.38.98 1.62 2.11 2.62 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.94-1.1 1.19-1.48.25-.38.5-.31.85-.19.34.13 2.19 1.03 2.57 1.22.38.19.63.28.72.44.09.16.09.91-.22 1.79z"/>
+    </svg>
+    WhatsApp
+  </a>
+
+  <script>
+    const menuItems = [
+      { id: 1, emoji: '🍔', name: 'X-Bacon Artesanal', desc: 'Blend 160g, cheddar e bacon crocante', price: 28.90 },
+      { id: 2, emoji: '🍕', name: 'Pizza Calabresa (G)', desc: '8 fatias, mussarela e cebola roxa', price: 54.00 },
+      { id: 3, emoji: '🍫', name: 'Brownie Recheado', desc: 'Chocolate meio amargo com brigadeiro', price: 14.00 }
+    ];
+
+    const cart = { 1: 1 };
+
+    const itemsContainer = document.getElementById('demo-items');
+    const totalEl = document.getElementById('demo-total');
+    const previewEl = document.getElementById('wa-message-preview');
+    const clearBtn = document.getElementById('btn-clear');
+
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderDemo();
+    }
+
+    function renderDemo() {
+      itemsContainer.innerHTML = '';
+      let total = 0;
+      const lines = [];
+
+      menuItems.forEach((item) => {
+        const qty = cart[item.id] || 0;
+        if (qty > 0) {
+          const subtotal = qty * item.price;
+          total += subtotal;
+          lines.push(`• ${qty}x ${item.name} — ${formatBRL(subtotal)}`);
+        }
+
+        const row = document.createElement('div');
+        row.className = 'demo-item';
+        row.innerHTML = `
+          <div class="demo-item-left">
+            <div class="demo-emoji">${item.emoji}</div>
+            <div>
+              <div class="demo-item-name">${item.name}</div>
+              <div class="demo-item-desc">${item.desc}</div>
+              <div class="demo-item-price">${formatBRL(item.price)}</div>
+            </div>
+          </div>
+          <div class="demo-controls">
+            ${
+              qty === 0
+                ? `<button type="button" class="btn-add" onclick="updateQty(${item.id}, 1)">+ Pedir</button>`
+                : `<div class="qty-box">
+                    <button type="button" class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+                    <span class="qty-num">${qty}</span>
+                    <button type="button" class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                  </div>`
+            }
+          </div>
+        `;
+        itemsContainer.appendChild(row);
+      });
+
+      totalEl.textContent = formatBRL(total);
+
+      if (lines.length === 0) {
+        previewEl.textContent = 'Clique em "+ Pedir" no cardápio ao lado para simular um pedido chegando no seu WhatsApp.';
+      } else {
+        previewEl.textContent =
+          `Olá! Gostaria de fazer um pedido:\n\n` +
+          lines.join('\n') +
+          `\n\nTotal: ${formatBRL(total)}\nPagamento: Pix`;
+      }
+    }
+
+    clearBtn.addEventListener('click', () => {
+      Object.keys(cart).forEach((k) => delete cart[k]);
+      renderDemo();
+    });
+
+    renderDemo();
+  </script>
+</body>
+</html>
